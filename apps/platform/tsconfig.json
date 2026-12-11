@@ -1,0 +1,44 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "./dist/types",
+    "emitDeclarationOnly": true,
+    "jsx": "react-jsx",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@hermes/router-keyring": [
+        "../router/src/keyring.ts",
+        "./src/keyring-local.ts"
+      ]
+    }
+  },
+  "references": [
+    {
+      "path": "../../packages/platform-core"
+    },
+    {
+      "path": "../../packages/router-core"
+    },
+    {
+      "path": "../../apps/router"
+    }
+  ],
+  "include": [
+    "src/**/*",
+    "scripts/**/*"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules"
+  ]
+}

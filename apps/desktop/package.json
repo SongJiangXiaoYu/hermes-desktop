@@ -1,0 +1,119 @@
+{
+  "name": "@hermes/desktop",
+  "productName": "月牙桥边 Agent",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "main": "./dist/electron/main.cjs",
+  "description": "月牙桥边 Agent —— 从零自研的自主 AI 智能体桌面端",
+  "author": {
+    "name": "月牙桥边"
+  },
+  "scripts": {
+    "build:electron": "esbuild electron/main.ts electron/preload.ts electron/core-supervisor.ts electron/router-supervisor.ts --bundle --platform=node --target=node24 --format=cjs --external:electron --external:ws --alias:@hermes/shared=../../packages/shared/src/index.ts --alias:@hermes/router-core=../../packages/router-core/src/index.ts --outdir=dist/electron --out-extension:.js=.cjs",
+    "build:ui": "vite build",
+    "build:core": "node scripts/copy-core.mjs",
+    "build:router": "npm run build --workspace=@hermes/router && node scripts/copy-router.mjs",
+    "build": "npm run build:ui && npm run build:core && npm run build:router && npm run build:electron",
+    "dev": "npm run build:ui && npm run build:core && npm run build:router && npm run build:electron && electron .",
+    "build:browser": "node scripts/copy-browser.mjs",
+    "build:full": "npm run build && npm run build:browser",
+    "package": "node ../../scripts/package-desktop.mjs"
+  },
+  "dependencies": {
+    "@larksuiteoapi/node-sdk": "^1.76.0",
+    "playwright-core": "^1.65.1",
+    "ws": "8.23.0"
+  },
+  "devDependencies": {
+    "@hermes/core": "*",
+    "@hermes/shared": "*",
+    "@hermes/ui": "*",
+    "electron-builder": "^26.18.0",
+    "esbuild": "0.28.2",
+    "electron": "45.3.3"
+  },
+  "build": {
+    "appId": "com.yueya.hermesagent",
+    "productName": "月牙桥边 Agent",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "files": [
+      "dist/**/*",
+      "resources/**/*",
+      "!resources/installer.nsh"
+    ],
+    "asar": false,
+    "mac": {
+      "icon": "resources/icon.png",
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "linux": {
+      "icon": "resources/icon.png",
+      "category": "Utility",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "月牙桥边 Agent",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "YueyaQiaobian-Agent-${version}-setup.${ext}",
+      "uninstallDisplayName": "月牙桥边 Agent",
+      "include": "installer.nsh"
+    },
+    "artifactName": "YueyaQiaobian-Agent-${version}-${arch}.${ext}",
+    "executableName": "YueyaQiaobianAgent"
+  }
+}

@@ -1,0 +1,124 @@
+/* ══ 月牙桥边 Agent · 设计令牌 ══
+   深色基准取自 DeepSeek 实测令牌(近黑画布 + 单一强调色),
+   浅色为通透蓝白(白色圆角卡片 + 柔和投影 + 同一支强调蓝),
+   两套主题都走玻璃质感:半透明面板 + backdrop-filter 毛玻璃 + 内描边。
+   布局逻辑参考 MiniMax Code 桌面端(分组侧栏 / 大留白 / 卡片分区)。
+   品牌蓝沿用月牙桥边 #4C86FF,与 DeepSeek 的 #4D6BFE 几乎同值。 */
+
+:root {
+  /* ── 画布与分层 ── */
+  --canvas: #0E0E10;
+  --surface-1: #1A1B1E;
+  --surface-2: #232428;
+  --surface-3: #2C2D31;
+  --reasoning-bg: #16171A;
+  --divider: #2E2F33;
+
+  /* ── 文字 ── */
+  --text-1: #ECECEC;
+  --text-2: #9A9BA0;
+  --text-3: #6A6B70;
+  --text-reasoning: #8A8B90;
+
+  /* ── 强调色(唯一) ── */
+  --accent: #4C86FF;
+  --accent-pressed: #3B6BE0;
+  --accent-soft: #1E2240;
+  --accent-border: #2A3360;
+  --accent-ink: #C5CDFF;
+
+  /* ── 语义色 ── */
+  --ok: #2EBD85;
+  --danger: #E5484D;
+
+  /* ── 玻璃质感 ── */
+  --glass-bg: rgba(21, 22, 26, .58);
+  --glass-bg-strong: rgba(19, 20, 23, .8);
+  --glass-border: rgba(255, 255, 255, .09);
+  --glass-highlight: rgba(255, 255, 255, .06);
+  --glass-blur: 22px;
+  --glass-shadow: 0 10px 34px rgba(0, 0, 0, .4);
+  --glass-inner: inset 0 1px 0 var(--glass-highlight);
+
+  /* ── 环境光(背景氛围,单色相渐变到白/黑) ── */
+  --ambient-1: rgba(76, 134, 255, .16);
+  --ambient-2: rgba(76, 134, 255, .05);
+  --star-opacity: .55;
+
+  /* 背景图上文字的保护阴影:收窄扩散半径,只勾边不发光,保证字清晰不发虚 */
+  --bg-text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 2px rgba(0, 0, 0, .6);
+  /* 瘦金体主标题专用:笔画极细,需要紧贴的描边色 + 柔和外晕把字从背景里托出来 */
+  --title-halo: rgba(4, 6, 12, .62);
+  --title-glow: rgba(4, 6, 12, .5);
+
+  /* ── 圆角 ── */
+  --r-card: 18px;
+  --r-sm: 10px;
+  --r-pill: 999px;
+
+  /* ── 间距 ── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* ── 字号 ── */
+  --fs-title: 15px;
+  --fs-body: 14px;
+  --fs-meta: 12.5px;
+  --fs-cap: 11.5px;
+  --fs-code: 12.5px;
+
+  /* ── 字体 ── */
+  --f-ui: 'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', 'Source Han Sans SC',
+          'Noto Sans SC', 'Hiragino Sans GB', 'DengXian', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', 'Cascadia Mono', ui-monospace, Consolas, monospace;
+
+  /* ── 布局常量 ── */
+  --topbar-h: 44px;
+  --sidebar-w: 216px;
+  --rail-w: 56px;
+  --chat-max: 720px;
+}
+
+/* ── 浅色主题:通透蓝白 ── */
+[data-theme='light'] {
+  --canvas: #EEF1F8;
+  --surface-1: rgba(255, 255, 255, .70);
+  --surface-2: rgba(255, 255, 255, .88);
+  --surface-3: #E5EAF4;
+  --reasoning-bg: rgba(246, 248, 252, .92);
+  --divider: rgba(26, 35, 62, .10);
+
+  --text-1: #151C2D;
+  --text-2: #545E78;
+  --text-3: #8A93A7;
+  --text-reasoning: #6B7589;
+
+  --accent: #4C86FF;
+  --accent-pressed: #3B6BE0;
+  --accent-soft: rgba(76, 134, 255, .12);
+  --accent-border: rgba(76, 134, 255, .26);
+  --accent-ink: #2A5AD0;
+
+  --ok: #11A170;
+  --danger: #E5484D;
+
+  --glass-bg: rgba(255, 255, 255, .58);
+  --glass-bg-strong: rgba(255, 255, 255, .82);
+  --glass-border: rgba(255, 255, 255, .82);
+  --glass-highlight: rgba(255, 255, 255, .95);
+  --glass-blur: 20px;
+  --glass-shadow: 0 12px 34px rgba(30, 46, 92, .12);
+  --glass-inner: inset 0 1px 0 var(--glass-highlight);
+
+  --ambient-1: rgba(76, 134, 255, .16);
+  --ambient-2: rgba(255, 255, 255, .55);
+  --star-opacity: .0;
+
+  --bg-text-shadow: 0 1px 3px rgba(255, 255, 255, .95), 0 0 2px rgba(255, 255, 255, .8);
+  --title-halo: rgba(255, 255, 255, .92);
+  --title-glow: rgba(255, 255, 255, .8);
+}

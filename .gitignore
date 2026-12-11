@@ -1,0 +1,58 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+dist/
+build/
+release/
+out/
+*.tsbuildinfo
+
+# 自带第三方二进制(通过脚本下载,不进版本库)
+tools/third_party/
+!tools/third_party/.gitkeep
+
+# 运行时数据
+*.db
+*.db-wal
+*.db-shm
+data/
+sessions/
+
+# 日志
+logs/
+*.log
+
+# 本地环境
+.env
+.env.*
+!.env.example
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 评测产物(每次跑都重生成;真实数字记在计划书里,不进版本库)
+tests/eval/report/
+
+# 草稿与临时
+.tmp_*.ps1
+.tmp_*.mjs
+.tmp-*.mjs
+.tmp-*.txt
+.tmp/
+*.tmp
+
+# publish-safe additions
+.env
+.env.*
+!.env.example
+*.log
+secrets/
+*.key
+*.pem
+.DS_Store
+Thumbs.db

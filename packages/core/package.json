@@ -1,0 +1,24 @@
+{
+  "name": "@hermes/core",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./credentials": "./src/credentials/store.ts",
+    "./paths": "./src/config/paths.ts",
+    "./router-env": "./src/providers/router-env.ts"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=esm --loader:.sql=text --external:node:sqlite --external:ws --external:playwright-core --external:@larksuiteoapi/node-sdk --outfile=dist/core.js",
+    "dev": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=esm --loader:.sql=text --external:node:sqlite --external:ws --external:playwright-core --external:@larksuiteoapi/node-sdk --outfile=dist/core.js"
+  },
+  "dependencies": {
+    "@hermes/router-core": "*",
+    "@hermes/shared": "*",
+    "@larksuiteoapi/node-sdk": "^1.76.0",
+    "playwright-core": "^1.65.1",
+    "ws": "8.23.0"
+  }
+}

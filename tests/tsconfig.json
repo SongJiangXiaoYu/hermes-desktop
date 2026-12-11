@@ -1,0 +1,82 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "outDir": "./dist/types",
+    "emitDeclarationOnly": true,
+    "jsx": "react-jsx",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable",
+      "DOM.AsyncIterable"
+    ],
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "paths": {
+      "@hermes/core": [
+        "../packages/core/dist/types/index.d.ts"
+      ],
+      "@hermes/core/*": [
+        "../packages/core/dist/types/*.d.ts"
+      ],
+      "@hermes/shared": [
+        "../packages/shared/dist/types/index.d.ts"
+      ],
+      "@hermes/shared/*": [
+        "../packages/shared/dist/types/*.d.ts"
+      ],
+      "@hermes/ui": [
+        "../packages/ui/dist/types/main.d.tsx"
+      ],
+      "@hermes/ui/*": [
+        "../packages/ui/dist/types/*.d.ts"
+      ],
+      "@hermes/router-core": [
+        "../packages/router-core/dist/types/index.d.ts"
+      ],
+      "@hermes/router-core/*": [
+        "../packages/router-core/dist/types/*.d.ts"
+      ],
+      "@hermes/platform-core": [
+        "../packages/platform-core/dist/types/index.d.ts"
+      ],
+      "@hermes/platform-core/*": [
+        "../packages/platform-core/dist/types/*.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../packages/core/src/types.d.ts"
+  ],
+    "references": [
+    {
+      "path": "../packages/core"
+    },
+    {
+      "path": "../packages/shared"
+    },
+    {
+      "path": "../packages/ui"
+    },
+    {
+      "path": "../packages/router-core"
+    },
+    {
+      "path": "../packages/platform-core"
+    },
+    {
+      "path": "../apps/router"
+    },
+    {
+      "path": "../apps/platform"
+    }
+  ],
+  "exclude": [
+    "dist"
+  ]
+}

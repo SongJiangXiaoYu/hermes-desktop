@@ -1,0 +1,13 @@
+{
+  "name": "@hermes/router",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --target=node24 --format=esm --external:node:sqlite --alias:@hermes/router-core=../../packages/router-core/src/index.ts --alias:@hermes/platform-core=../../packages/platform-core/src/index.ts --outfile=dist/router.js"
+  },
+  "dependencies": {
+    "@hermes/router-core": "*",
+    "@hermes/platform-core": "*"
+  }
+}

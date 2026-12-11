@@ -1,0 +1,32 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/shared"
+    },
+    {
+      "path": "./packages/core"
+    },
+    {
+      "path": "./packages/ui"
+    },
+    {
+      "path": "./packages/router-core"
+    },
+    {
+      "path": "./packages/platform-core"
+    },
+    {
+      "path": "./apps/router"
+    },
+    {
+      "path": "./apps/platform"
+    },
+    {
+      "path": "./apps/desktop"
+    },
+    {
+      "path": "./tests"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@hermes/platform",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "description": "月牙桥边 · 模型集成平台(平台管理 API + 控制台)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:console": "vite build",
+    "build:server": "node scripts/build.mjs --only=server",
+    "build:seed": "node scripts/build.mjs --only=seed",
+    "dev": "vite",
+    "seed": "node scripts/build.mjs --only=seed && node dist/seed.js",
+    "start": "node dist/platform.js serve",
+    "type-check": "tsc -b tsconfig.json"
+  },
+  "dependencies": {
+    "@hermes/platform-core": "*",
+    "@hermes/router-core": "*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  }
+}

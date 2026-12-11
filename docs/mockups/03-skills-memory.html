@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="mock.css"></head><body>
+<div class="two">
+  <div class="panel wide">
+    <div class="phead">
+      <svg style="width:19px;height:19px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18.5" cy="16.5" r="2.5"/></svg>
+      <h2>技能库</h2><span class="cnt">28 项</span>
+      <div class="sp"></div>
+      <div class="filt"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>搜索技能</span></div>
+      <div class="iconbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;overflow:hidden">
+      <div class="skcard">
+        <div class="skico"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
+        <div style="flex:1;min-width:0">
+          <h4>Windows 进程树回收 <span class="tagx new">自动生成</span></h4>
+          <p>用 Job Object 绑定子进程,Agent 退出时连带回收 conhost.exe,避免孤儿控制台堆积。</p>
+          <div class="meta"><span class="tagx">windows</span><span class="tagx">进程</span><span>使用 3 次 · 命中 2 次</span></div>
+        </div>
+      </div>
+      <div class="skcard">
+        <div class="skico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></div>
+        <div style="flex:1;min-width:0">
+          <h4>高危命令识别规则</h4>
+          <p>匹配 rm -rf、注册表写入、通配符删除等模式,归入 dangerous 档并强制逐次审批。</p>
+          <div class="meta"><span class="tagx">安全</span><span class="tagx">审批</span><span>使用 11 次 · 命中 7 次</span></div>
+        </div>
+      </div>
+      <div class="skcard">
+        <div class="skico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg></div>
+        <div style="flex:1;min-width:0">
+          <h4>npmmirror 二进制镜像清单</h4>
+          <p>Electron / electron-builder / Playwright / Node 运行时在国内网络下的可用下载地址。</p>
+          <div class="meta"><span class="tagx">网络</span><span class="tagx">国内</span><span>使用 5 次 · 命中 5 次</span></div>
+        </div>
+      </div>
+      <div class="skcard">
+        <div class="skico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div>
+        <div style="flex:1;min-width:0">
+          <h4>校园网 IP 变更后的端口排查</h4>
+          <p>设备在 10.32.0.0/16 段内漂移,scrcpy 通道需按新地址重连;DHCP 约 15 秒后才有租址。</p>
+          <div class="meta"><span class="tagx">网络</span><span class="tagx">设备</span><span>使用 2 次 · 命中 1 次</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel narrow">
+    <div class="phead">
+      <svg style="width:19px;height:19px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round" viewBox="0 0 24 24"><path d="M12 4a4 4 0 014 4v1a4 4 0 01-4 4H9a3 3 0 01-3-3V7a3 3 0 013-3z"/><path d="M9 13v2a4 4 0 004 4h1"/></svg>
+      <h2>记忆</h2><span class="cnt">FTS5 · 143 条</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;overflow:hidden">
+      <div class="md">
+        <h5><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M8 13h8M8 17h5"/></svg> USER.md · 用户偏好</h5>
+        <ul>
+          <li>配色偏好浅色通透,单色相渐变到白</li>
+          <li>交付前必须给出渲染截图,不做口头保证</li>
+          <li>识别结果置信度不足时留空,不用最优候选冒充</li>
+        </ul>
+      </div>
+      <div class="mrow">
+        <div class="mtop"><b>KingsInsight 识别误报根因</b><span class="score">0.92</span></div>
+        <p>识别层在无把握时用最高分模板硬凑名字与匹配分,导致装备栏出现不存在的内容。应改为低于阈值返回「未识别」。</p>
+      </div>
+      <div class="mrow">
+        <div class="mtop"><b>本机工具链现状</b><span class="score">0.84</span></div>
+        <p>Node 26.7 / Python 3.11.9 / uv 0.12 / 无 Rust / 无 MSVC;GitHub 直连超时,走 npmmirror。</p>
+      </div>
+      <div class="mrow">
+        <div class="mtop"><b>《万有百科》出版信息</b><span class="score">0.79</span></div>
+        <p>作者张越,出版社暂定「张越 著 · 自出版」,五处需同步替换。</p>
+      </div>
+    </div>
+  </div>
+</div></body></html>

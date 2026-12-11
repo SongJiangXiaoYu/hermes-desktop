@@ -1,0 +1,38 @@
+{
+  "name": "hermes-agent",
+  "version": "0.1.2",
+  "private": true,
+  "description": "从零自研的自主 AI 智能体桌面端",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "node scripts/setup-env.mjs",
+    "dev": "npm run dev --workspace=@hermes/desktop",
+    "build": "npm run build --workspaces --if-present",
+    "test": "vitest run",
+    "dev:router": "npm run build --workspace=@hermes/router && node apps/router/dist/router.js serve",
+    "router:token": "npm run build --workspace=@hermes/router && node apps/router/dist/router.js token",
+    "test:watch": "vitest",
+    "type-check": "tsc -b --pretty",
+    "verify:fonts": "node scripts/verify-fonts.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "esbuild": "0.28.2",
+    "playwright-core": "^1.65.1",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}
